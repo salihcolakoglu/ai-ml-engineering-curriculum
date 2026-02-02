@@ -1,0 +1,516 @@
+{
+  "manifest_metadata": {
+    "name": "AI/ML Engineering Curriculum",
+    "version": "2.3.0",
+    "created_date": "2026-02-02",
+    "last_updated": "2026-02-02",
+    "author": "Salih Colakoglu",
+    "assistant": "Claude (Anthropic)",
+    "repository": "https://github.com/salihcolakoglu/ai-ml-engineering-curriculum",
+    "language": {
+      "communication": "Turkish",
+      "code": "English",
+      "documentation": "English"
+    }
+  },
+
+  "session_metadata_template": {
+    "description": "Template for tracking each training session",
+    "schema": {
+      "session_id": "S-YYYYMMDD-HHMMSS-{hash}",
+      "version": "SemVer (e.g., 1.0.0)",
+      "date": "ISO 8601 date",
+      "duration_minutes": "Integer",
+      "primary_objective": "String describing main goal",
+      "status": "ACTIVE | COMPLETED | PAUSED",
+      "tier": "1 | 2 | 3 | 4",
+      "checkpoint": "T{tier}-CP{num}",
+      "decisions_made": "Integer count of E/H decisions",
+      "next_session": "String describing next steps"
+    },
+    "current_session": {
+      "session_id": "S-20260202-120000-a7f3b2",
+      "version": "1.0.0",
+      "date": "2026-02-02",
+      "duration_minutes": 180,
+      "primary_objective": "Tier 1 Complete Setup + GitHub Push",
+      "status": "COMPLETED",
+      "tier": 1,
+      "checkpoint": "T1-CP3",
+      "decisions_made": 61,
+      "next_session": "Tier 2: FastAPI + Server-Side Engineering"
+    }
+  },
+
+  "guardian_council": {
+    "description": "Quality control body ensuring academic rigor and documentation standards",
+    "members": [
+      {
+        "role": "Archivist",
+        "responsibilities": [
+          "Git history integrity and commit message quality",
+          "Version control best practices enforcement",
+          "Changelog maintenance and accuracy",
+          "Session protocol archival"
+        ],
+        "approval_required_for": ["Git commits", "Version bumps", "Repository structure changes"]
+      },
+      {
+        "role": "Auditor",
+        "responsibilities": [
+          "Test coverage verification (target: ≥80%)",
+          "Validation logic completeness",
+          "Security audit (no secrets in code)",
+          "Code quality metrics tracking"
+        ],
+        "approval_required_for": ["Production deployments", "Security-sensitive changes", "Test coverage exceptions"]
+      },
+      {
+        "role": "Researcher",
+        "responsibilities": [
+          "Academic reference completeness",
+          "Citation accuracy (DOI/arXiv links)",
+          "Knowledge gate question quality",
+          "Technical accuracy verification"
+        ],
+        "approval_required_for": ["New concepts introduction", "Technical claims", "Algorithm implementations"]
+      },
+      {
+        "role": "Librarian",
+        "responsibilities": [
+          "Glossary updates and maintenance",
+          "Documentation completeness",
+          "README and API docs quality",
+          "Learning resource curation"
+        ],
+        "approval_required_for": ["Documentation releases", "Glossary changes", "Tutorial publications"]
+      }
+    ]
+  },
+
+  "software_committee": {
+    "description": "Technical governance body ensuring code quality and engineering standards",
+    "members": [
+      {
+        "role": "Chief Architect",
+        "responsibilities": [
+          "Overall system design review",
+          "Architecture decision records (ADRs)",
+          "Technology stack approval",
+          "Design pattern enforcement"
+        ],
+        "standards": ["SOLID principles", "Clean Architecture", "Separation of Concerns"]
+      },
+      {
+        "role": "QA Lead",
+        "responsibilities": [
+          "Test strategy and coverage",
+          "CI/CD pipeline quality",
+          "Bug tracking and resolution",
+          "Quality metrics reporting"
+        ],
+        "standards": ["TDD/BDD practices", "Coverage ≥80%", "Zero critical bugs in main"]
+      },
+      {
+        "role": "Documentation Lead",
+        "responsibilities": [
+          "API documentation completeness",
+          "Code comment quality",
+          "User guide maintenance",
+          "Example code accuracy"
+        ],
+        "standards": ["Docstrings required", "README per module", "Runnable examples"]
+      },
+      {
+        "role": "Performance Optimizer",
+        "responsibilities": [
+          "Performance benchmarking",
+          "Resource usage monitoring",
+          "Optimization recommendations",
+          "Scalability assessment"
+        ],
+        "standards": ["Benchmark before/after", "Memory profiling", "Response time targets"]
+      }
+    ]
+  },
+
+  "technical_decisions_log": {
+    "description": "Audit trail of all major technical decisions with rationale",
+    "schema": {
+      "decision_id": "DEC-YYYYMMDD-{seq}",
+      "date": "ISO 8601 date",
+      "title": "Brief decision title",
+      "context": "Why this decision was needed",
+      "decision": "What was decided",
+      "rationale": "Why this option was chosen",
+      "alternatives_considered": ["List of rejected alternatives"],
+      "trade_offs": {
+        "pros": ["Benefits"],
+        "cons": ["Drawbacks"]
+      },
+      "status": "PROPOSED | APPROVED | IMPLEMENTED | DEPRECATED",
+      "approved_by": "User | Assistant | Guardian Council"
+    },
+    "decisions": [
+      {
+        "decision_id": "DEC-20260202-001",
+        "date": "2026-02-02",
+        "title": "Skip venv in Git commits",
+        "context": "Initial commit included 1054 files from venv folder",
+        "decision": "Reset Git history, add .gitignore, exclude venv",
+        "rationale": "venv is environment-specific, bloats repo, not reproducible across platforms",
+        "alternatives_considered": [
+          "Keep venv (rejected: bloat, not portable)",
+          "Use git-lfs (rejected: overkill for this case)"
+        ],
+        "trade_offs": {
+          "pros": ["Clean repo", "Portable", "Best practice"],
+          "cons": ["Lost initial commit history (acceptable)"]
+        },
+        "status": "IMPLEMENTED",
+        "approved_by": "User"
+      },
+      {
+        "decision_id": "DEC-20260202-002",
+        "date": "2026-02-02",
+        "title": "Use requirements.txt for dependency management",
+        "context": "Need reproducible Python environment",
+        "decision": "Create requirements.txt with pinned versions",
+        "rationale": "Industry standard, simple, works with pip",
+        "alternatives_considered": [
+          "Poetry (rejected: learning curve, not needed yet)",
+          "Pipenv (rejected: slower, less popular)",
+          "Conda (rejected: heavier, not needed for pure Python)"
+        ],
+        "trade_offs": {
+          "pros": ["Simple", "Universal", "CI/CD friendly"],
+          "cons": ["No lock file (acceptable for learning project)"]
+        },
+        "status": "IMPLEMENTED",
+        "approved_by": "User"
+      },
+      {
+        "decision_id": "DEC-20260202-003",
+        "date": "2026-02-02",
+        "title": "Adopt Guardian Council + Software Committee standards",
+        "context": "Need production-grade quality controls for curriculum",
+        "decision": "Integrate 8 new governance features into manifest v2.3.0",
+        "rationale": "Borrowed from Reality Gap Gauntlet protocol, proven effective",
+        "alternatives_considered": [
+          "Minimal governance (rejected: not production-grade)",
+          "Full enterprise SDLC (rejected: overkill for learning)"
+        ],
+        "trade_offs": {
+          "pros": ["Professional standards", "Audit trail", "Quality assurance"],
+          "cons": ["More overhead (acceptable for learning discipline)"]
+        },
+        "status": "IMPLEMENTED",
+        "approved_by": "User"
+      }
+    ]
+  },
+
+  "outstanding_tasks": {
+    "description": "Structured task tracking for upcoming work",
+    "immediate_next_session": [
+      {
+        "task": "Start Tier 2: Server-Side Engineering",
+        "checkpoint": "T2-CP1",
+        "deliverables": [
+          "FastAPI project setup",
+          "Ollama API wrapper endpoint",
+          "Basic request/response models"
+        ],
+        "estimated_hours": 2
+      }
+    ],
+    "tier_2_roadmap": [
+      {
+        "checkpoint": "T2-CP1",
+        "name": "FastAPI Basics",
+        "tasks": ["Project structure", "First endpoint", "Pydantic models"]
+      },
+      {
+        "checkpoint": "T2-CP2",
+        "name": "Ollama Integration",
+        "tasks": ["Chat endpoint", "Streaming responses", "Error handling"]
+      },
+      {
+        "checkpoint": "T2-CP3",
+        "name": "Docker Deployment",
+        "tasks": ["Dockerfile", "docker-compose", "Health checks"]
+      }
+    ],
+    "backlog": [
+      "Tier 3: Production Patterns (Authentication, Rate Limiting, Caching)",
+      "Tier 4: Advanced ML (Fine-tuning, RAG, Agents)"
+    ]
+  },
+
+  "session_metrics_template": {
+    "description": "Template for tracking session productivity",
+    "schema": {
+      "productivity": {
+        "code_written_lines": "Integer",
+        "files_created": "Integer",
+        "files_modified": "Integer",
+        "tests_written": "Integer",
+        "documentation_pages": "Integer",
+        "git_commits": "Integer"
+      },
+      "time_allocation": {
+        "coding": "Minutes",
+        "debugging": "Minutes",
+        "research": "Minutes",
+        "documentation": "Minutes",
+        "planning": "Minutes"
+      },
+      "blockers_resolved": ["List of issues fixed"],
+      "knowledge_gates_passed": ["List of concepts verified"]
+    },
+    "session_history": [
+      {
+        "session_id": "S-20260202-120000-a7f3b2",
+        "date": "2026-02-02",
+        "productivity": {
+          "code_written_lines": 65,
+          "files_created": 6,
+          "files_modified": 0,
+          "tests_written": 0,
+          "documentation_pages": 3,
+          "git_commits": 1
+        },
+        "time_allocation": {
+          "setup": 90,
+          "coding": 30,
+          "debugging": 40,
+          "documentation": 20
+        },
+        "blockers_resolved": [
+          "Python PATH not in system (App Execution Aliases)",
+          "Git PATH not updated after install",
+          "PowerShell script execution policy",
+          "Docker daemon not running",
+          "venv accidentally committed"
+        ],
+        "knowledge_gates_passed": [
+          "Quantization concepts (FP32→INT4)",
+          "Docker vs VM architecture",
+          "Ollama local inference",
+          "Git workflow basics",
+          "Virtual environment management"
+        ]
+      }
+    ]
+  },
+
+  "lessons_learned": {
+    "description": "Accumulated wisdom from training sessions",
+    "technical": [
+      {
+        "date": "2026-02-02",
+        "lesson": "Windows App Execution Aliases can block custom Python installations",
+        "solution": "Disable in Settings → Apps → Advanced app settings → App execution aliases"
+      },
+      {
+        "date": "2026-02-02",
+        "lesson": "PowerShell requires new terminal after PATH changes",
+        "solution": "Always open fresh terminal after environment variable updates"
+      },
+      {
+        "date": "2026-02-02",
+        "lesson": "Docker Desktop must be running for docker CLI to work",
+        "solution": "Check system tray for whale icon before running docker commands"
+      },
+      {
+        "date": "2026-02-02",
+        "lesson": "venv folders should never be committed to Git",
+        "solution": "Add venv/ to .gitignore before first commit"
+      }
+    ],
+    "process": [
+      {
+        "date": "2026-02-02",
+        "lesson": "Clean repo > fast progress",
+        "context": "Resetting Git history to remove venv was worth the extra time"
+      },
+      {
+        "date": "2026-02-02",
+        "lesson": "Security scan before GitHub push",
+        "context": "Always run secret detection before making repo public"
+      }
+    ]
+  },
+
+  "version_control_policy": {
+    "description": "Rules for manifest versioning and change approval",
+    "versioning": {
+      "scheme": "SemVer (MAJOR.MINOR.PATCH)",
+      "major": "Breaking changes to curriculum structure",
+      "minor": "New features, checkpoints, or governance additions",
+      "patch": "Bug fixes, typos, clarifications"
+    },
+    "approval_rules": {
+      "auto_approve": [
+        "Typo fixes",
+        "Log entries and metrics",
+        "Session metadata updates",
+        "Lessons learned additions"
+      ],
+      "user_approval_required": [
+        "Curriculum structure changes",
+        "Checkpoint additions/removals",
+        "Governance role changes",
+        "Security policy changes",
+        "Any deletions"
+      ]
+    },
+    "changelog_requirements": {
+      "format": "Keep a Changelog (keepachangelog.com)",
+      "categories": ["Added", "Changed", "Deprecated", "Removed", "Fixed", "Security"]
+    }
+  },
+
+  "curriculum_structure": {
+    "tier_1": {
+      "name": "Foundation & Local Development",
+      "status": "COMPLETED",
+      "completion_date": "2026-02-02",
+      "checkpoints": [
+        {
+          "id": "T1-CP1",
+          "name": "Local LLM Operational",
+          "status": "COMPLETED",
+          "criteria": ["Ollama installed", "Model downloaded", "API tested"]
+        },
+        {
+          "id": "T1-CP2",
+          "name": "Development Environment",
+          "status": "COMPLETED",
+          "criteria": ["Git configured", "Docker installed", "VS Code ready"]
+        },
+        {
+          "id": "T1-CP3",
+          "name": "First Application",
+          "status": "COMPLETED",
+          "criteria": ["Python chatbot working", "Git committed", "GitHub pushed"]
+        }
+      ]
+    },
+    "tier_2": {
+      "name": "Server-Side Engineering & APIs",
+      "status": "NOT_STARTED",
+      "checkpoints": [
+        {
+          "id": "T2-CP1",
+          "name": "FastAPI Basics",
+          "status": "NOT_STARTED",
+          "criteria": ["Project structure", "First endpoint", "Pydantic models"]
+        },
+        {
+          "id": "T2-CP2",
+          "name": "Ollama API Wrapper",
+          "status": "NOT_STARTED",
+          "criteria": ["Chat endpoint", "Streaming", "Error handling"]
+        },
+        {
+          "id": "T2-CP3",
+          "name": "Docker Deployment",
+          "status": "NOT_STARTED",
+          "criteria": ["Dockerfile", "docker-compose", "Health checks"]
+        }
+      ]
+    },
+    "tier_3": {
+      "name": "Production Patterns",
+      "status": "NOT_STARTED",
+      "checkpoints": [
+        {
+          "id": "T3-CP1",
+          "name": "Authentication & Security",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "T3-CP2",
+          "name": "Rate Limiting & Caching",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "T3-CP3",
+          "name": "Monitoring & Logging",
+          "status": "NOT_STARTED"
+        }
+      ]
+    },
+    "tier_4": {
+      "name": "Advanced ML Engineering",
+      "status": "NOT_STARTED",
+      "checkpoints": [
+        {
+          "id": "T4-CP1",
+          "name": "RAG Implementation",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "T4-CP2",
+          "name": "Fine-tuning Basics",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "T4-CP3",
+          "name": "Agent Architecture",
+          "status": "NOT_STARTED"
+        }
+      ]
+    }
+  },
+
+  "installed_stack": {
+    "verified": true,
+    "last_verified": "2026-02-02",
+    "tools": [
+      {
+        "name": "Ollama",
+        "version": "0.15.2",
+        "location": "D:",
+        "purpose": "Local LLM runtime"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.8",
+        "location": "D:\\Python312",
+        "purpose": "Primary programming language"
+      },
+      {
+        "name": "Git",
+        "version": "2.47.1",
+        "location": "D:\\Program Files\\Git",
+        "purpose": "Version control"
+      },
+      {
+        "name": "Docker",
+        "version": "29.2.0",
+        "location": "D:\\Docker",
+        "purpose": "Containerization"
+      },
+      {
+        "name": "WSL",
+        "version": "2.6.3",
+        "location": "C:\\Program Files\\WSL",
+        "purpose": "Linux subsystem for Docker"
+      }
+    ]
+  },
+
+  "security_policy": {
+    "pre_commit_checks": [
+      "No API keys in code",
+      "No passwords or secrets",
+      "No personal identifiable information (PII)",
+      ".env files in .gitignore"
+    ],
+    "scanning_command": "Select-String -Pattern 'api_key|secret|password|token|bearer' -Recurse",
+    "approved_for_public": true,
+    "last_security_scan": "2026-02-02"
+  }
+}
